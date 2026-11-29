@@ -1,24 +1,4 @@
-from functools import singledispatchmethod
-
-# Categorías disponibles: tupla de tuplas (id, nombre). Son inmutables.
-CATEGORIAS = (
-    ("PER", "Periféricos"),
-    ("ENE", "Cargadores y energía"),
-    ("PRO", "Fundas y protección"),
-    ("LAP", "Laptops"),
-    ("CEL", "Celulares y tablets"),
-    ("OTR", "Otros"),
-)
-
-CATEGORIA_POR_DEFECTO = CATEGORIAS[-1]  # ("OTR", "Otros")
-
-
-def obtener_categoria(id_categoria):
-    """Devuelve la tupla (id, nombre) de la categoría, o la de por defecto."""
-    for categoria in CATEGORIAS:
-        if categoria[0] == id_categoria:
-            return categoria
-    return CATEGORIA_POR_DEFECTO
+from datetime import datetime
 
 
 class Producto:
@@ -84,11 +64,25 @@ class EquipoReacondicionado(Reacondicionado, Equipo):
         return "Equipo reacondicionado"
 
 
+class Venta:
+    """Conserva los datos del producto al momento de realizar la venta."""
+
+    def __init__(self, producto, cantidad):
+        self.fecha = datetime.now().isoformat(timespec="seconds")
+        self.codigo_producto = producto.codigo
+        self.nombre_producto = producto.nombre
+        self.tipo_producto = producto.tipo()
+        self.precio_unitario = producto.precio
+        self.cantidad = cantidad
+        self.total = producto.precio * cantidad
+
+
 class Inventario:
-    """Maneja los productos en un diccionario {codigo: producto}."""
+    """Maneja la lista de productos y las ventas registradas."""
 
     def __init__(self):
-        self.productos = {}
+        self.productos = []
+        self.ventas = []
 
     def agregar(self, producto):
         self.productos[producto.codigo] = producto
@@ -101,31 +95,18 @@ class Inventario:
         return self.productos.get(codigo)
 
     def listar(self):
-        return list(self.productos.values())
+        return self.productos
 
-    def agrupar_por_categoria(self):
-        """Devuelve un diccionario {nombre_categoria: [productos]}."""
-        grupos = {}
-        for p in self.productos.values():
-            grupos.setdefault(p.categoria[1], []).append(p)
-        return grupos
+    def registrar_venta(self, codigo, cantidad):
+        producto = next((p for p in self.productos if p.codigo == codigo), None)
+        if producto is None:
+            raise ValueError("No existe un producto con ese código.")
+        if cantidad <= 0:
+            raise ValueError("La cantidad debe ser mayor que cero.")
+        if cantidad > producto.stock:
+            raise ValueError("No hay stock suficiente para esa cantidad.")
 
-    # Sobrecarga de métodos: el mismo método "buscar" se comporta distinto
-    # según el tipo del parámetro (str o tuple).
-    @singledispatchmethod
-    def buscar(self, criterio):
-        raise TypeError("Criterio de búsqueda no soportado")
-
-    @buscar.register
-    def _(self, criterio: str):
-        """Sobrecarga 1: busca por código o parte del nombre."""
-        texto = criterio.lower()
-        return [
-            p for p in self.productos.values()
-            if texto == p.codigo.lower() or texto in p.nombre.lower()
-        ]
-
-    @buscar.register
-    def _(self, criterio: tuple):
-        """Sobrecarga 2: busca por categoría (tupla id, nombre)."""
-        return [p for p in self.productos.values() if p.categoria == criterio]
+        venta = Venta(producto, cantidad)
+        producto.stock -= cantidad
+        self.ventas.append(venta)
+        return venta

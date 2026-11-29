@@ -1,27 +1,6 @@
-import textwrap
+import csv
 
-import ui
-from modelos import CATEGORIAS, Accesorio, Equipo, EquipoReacondicionado
-
-
-def mostrar_tabla_productos(productos, limite=5):
-    """Tabla estándar de productos (la usan servicios.py y ventas.py)."""
-    filas = [
-        [
-            f"{ui.ACENTO}{p.codigo}{ui.RESET}",
-            p.nombre,
-            ui.etiqueta_tipo(p.tipo()),
-            f"S/ {p.precio:.2f}",
-            ui.nivel_stock(p.stock, limite),
-        ]
-        for p in productos
-    ]
-    ui.tabla(
-        ["CÓDIGO", "NOMBRE", "TIPO", "PRECIO", "STOCK"],
-        filas,
-        ["<", "<", "<", ">", "<"],
-    )
-
+from modelos import Accesorio, Equipo, EquipoReacondicionado
 
 # ---------- Entrada de datos con validación ----------
 
@@ -186,132 +165,95 @@ def buscar_producto(inventario):
 
     ui.seccion(f"Resultados ({len(encontrados)})")
     for p in encontrados:
-        # polimorfismo: cada clase arma su propia descripción
-        lineas = textwrap.wrap(p.descripcion(), ui.ANCHO - 4)
-        ui.caja(lineas, f"{p.codigo} - detalle")
+        print(f"  ({p.tipo()}) {p.descripcion()}")
 
 
-def reponer_stock(inventario):
-    ui.seccion("Reponer stock")
+def registrar_venta(inventario):
+    print("\n--- REGISTRAR VENTA ---")
     productos = inventario.listar()
-
     if not productos:
-        ui.mensaje_aviso("No hay productos registrados todavía.")
+        print("No hay productos registrados todavía.")
         return
 
-    mostrar_tabla_productos(productos)
+    print("Productos disponibles:")
+    for producto in productos:
+        print(f"  {producto.codigo} - {producto.nombre} (stock: {producto.stock})")
 
-    codigo = leer_texto("\nCódigo del producto a reponer: ").upper()
-    coincidencias = list(filter(lambda p: p.codigo == codigo, productos))
-
-    if not coincidencias:
-        ui.mensaje_error("Código no encontrado.")
+    codigo = leer_texto("\nCódigo del producto: ").upper()
+    producto = next((p for p in productos if p.codigo == codigo), None)
+    if producto is None:
+        print("  Error: no existe un producto con ese código.")
         return
-
-    producto = coincidencias[0]
-    ui.mensaje_info(f"{producto.nombre} | Stock actual: {producto.stock}")
+    if producto.stock == 0:
+        print("  Error: el producto no tiene stock disponible.")
+        return
 
     while True:
-        cantidad = leer_entero("Cantidad a agregar: ")
-        if cantidad > 0:
+        cantidad = leer_entero("Cantidad vendida: ")
+        if cantidad == 0:
+            print("  Error: la cantidad debe ser mayor que cero.")
+        elif cantidad > producto.stock:
+            print(f"  Error: solo hay {producto.stock} unidad(es) disponibles.")
+        else:
             break
-        ui.mensaje_error("La cantidad debe ser mayor a 0.")
 
-    producto.stock += cantidad
-    print()
-    ui.mensaje_ok(
-        f"Stock repuesto correctamente. "
-        f"'{producto.nombre}' ahora tiene {producto.stock} unidad(es)."
+    venta = inventario.registrar_venta(codigo, cantidad)
+    print(
+        f"\nVenta registrada: {venta.cantidad} x {venta.nombre_producto} "
+        f"= S/ {venta.total:.2f}"
     )
 
 
-# ---------- Opción 7: Detectar stock bajo (closure) ----------
+def exportar_productos_csv(inventario, ruta="productos.csv"):
+    campos = [
+        "codigo", "nombre", "tipo", "precio", "stock",
+        "compatible_con", "meses_garantia", "meses_uso",
+    ]
+    try:
+        with open(ruta, "w", newline="", encoding="utf-8-sig") as archivo:
+            escritor = csv.DictWriter(archivo, fieldnames=campos)
+            escritor.writeheader()
+            for producto in inventario.listar():
+                escritor.writerow({
+                    "codigo": producto.codigo,
+                    "nombre": producto.nombre,
+                    "tipo": producto.tipo(),
+                    "precio": producto.precio,
+                    "stock": producto.stock,
+                    "compatible_con": getattr(producto, "compatible_con", ""),
+                    "meses_garantia": getattr(producto, "meses_garantia", ""),
+                    "meses_uso": getattr(producto, "meses_uso", ""),
+                })
+    except OSError as error:
+        print(f"\nError al exportar productos: {error}")
+        return False
+
+    print(f"\nProductos exportados a '{ruta}' ({len(inventario.listar())} registro(s)).")
+    return True
 
 
-def crear_filtro_stock_bajo(limite):
-    """Closure: recuerda el límite mínimo de stock para evaluar cada producto."""
-    def tiene_stock_bajo(producto):
-        return producto.stock < limite
+def exportar_ventas_csv(inventario, ruta="ventas.csv"):
+    campos = [
+        "fecha", "codigo_producto", "nombre_producto", "tipo_producto",
+        "precio_unitario", "cantidad", "total",
+    ]
+    try:
+        with open(ruta, "w", newline="", encoding="utf-8-sig") as archivo:
+            escritor = csv.DictWriter(archivo, fieldnames=campos)
+            escritor.writeheader()
+            for venta in inventario.ventas:
+                escritor.writerow({
+                    "fecha": venta.fecha,
+                    "codigo_producto": venta.codigo_producto,
+                    "nombre_producto": venta.nombre_producto,
+                    "tipo_producto": venta.tipo_producto,
+                    "precio_unitario": venta.precio_unitario,
+                    "cantidad": venta.cantidad,
+                    "total": venta.total,
+                })
+    except OSError as error:
+        print(f"\nError al exportar ventas: {error}")
+        return False
 
-    return tiene_stock_bajo
-
-
-def detectar_stock_bajo(inventario):
-    ui.seccion("Detectar stock bajo")
-    productos = inventario.listar()
-
-    if not productos:
-        ui.mensaje_aviso("No hay productos registrados todavía.")
-        return
-
-    limite = leer_entero("Mostrar productos con stock menor a (ej: 5): ")
-    es_stock_bajo = crear_filtro_stock_bajo(limite)
-    bajos = list(filter(es_stock_bajo, productos))
-
-    ui.seccion(f"Stock bajo (menos de {limite} unidades)")
-    if not bajos:
-        ui.mensaje_ok("Todos los productos tienen stock suficiente.")
-        return
-
-    mostrar_tabla_productos(bajos, limite)
-    print()
-    ui.mensaje_aviso(f"Total con stock bajo: {len(bajos)} producto(s)")                                          
-
-
-# ---------- Opción 6: Ordenar productos (con lambda) ----------
-
-# clave del menú -> (nombre visible, lambda que extrae el valor por el que se ordena)
-CRITERIOS_ORDEN = {
-    "1": ("Nombre", lambda p: p.nombre.lower()),
-    "2": ("Precio", lambda p: p.precio),
-    "3": ("Stock", lambda p: p.stock),
-    "4": ("Código", lambda p: p.codigo),
-}
-
-
-def pedir_criterio_orden():
-    """Muestra los criterios y devuelve la tupla (nombre, lambda) elegida."""
-    ui.seccion("Ordenar por")
-    ui.opciones([(clave, nombre) for clave, (nombre, _) in CRITERIOS_ORDEN.items()])
-
-    while True:
-        opcion = ui.pedir(f"Elige el criterio (1-{len(CRITERIOS_ORDEN)}): ")
-        if opcion in CRITERIOS_ORDEN:
-            return CRITERIOS_ORDEN[opcion]
-        ui.mensaje_error("Opción inválida.")
-
-
-def pedir_sentido_orden():
-    """Devuelve True si el orden debe ser descendente."""
-    ui.seccion("Sentido del orden")
-    ui.opciones([
-        ("1", "Ascendente (de menor a mayor)"),
-        ("2", "Descendente (de mayor a menor)"),
-    ])
-
-    while True:
-        opcion = ui.pedir("Elige el sentido (1-2): ")
-        if opcion in ("1", "2"):
-            return opcion == "2"
-        ui.mensaje_error("Opción inválida.")
-
-
-def ordenar_productos(inventario):
-    ui.seccion("Ordenar productos")
-    productos = inventario.listar()
-
-    if not productos:
-        ui.mensaje_aviso("No hay productos registrados todavía.")
-        return
-
-    nombre_criterio, clave_orden = pedir_criterio_orden()
-    descendente = pedir_sentido_orden()
-
-    # sorted() crea una lista nueva: el inventario original no se modifica
-    ordenados = sorted(productos, key=clave_orden, reverse=descendente)
-
-    sentido = "descendente" if descendente else "ascendente"
-    ui.seccion(f"Productos por {nombre_criterio.lower()} ({sentido})")
-    mostrar_tabla_productos(ordenados)
-    print()
-    ui.mensaje_ok(f"{len(ordenados)} producto(s) ordenados por {nombre_criterio.lower()}.") 
+    print(f"\nVentas exportadas a '{ruta}' ({len(inventario.ventas)} registro(s)).")
+    return True
