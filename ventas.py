@@ -191,7 +191,7 @@ def confirmar_venta(inventario, caja):
     lineas = []
     for codigo, cantidad in caja.items():
         p = buscar_por_codigo(inventario, codigo)
-        p.stock -= cantidad
+        inventario.registrar_venta(codigo, cantidad)  # descuenta stock y guarda para el CSV
         lineas.append(
             {
                 "codigo": codigo,
