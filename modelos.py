@@ -1,3 +1,4 @@
+import json
 from datetime import datetime
 from functools import singledispatchmethod
 
@@ -159,3 +160,64 @@ class Inventario:
     def _(self, criterio: tuple):
         """Sobrecarga 2: busca por categoría (tupla id, nombre)."""
         return [p for p in self.productos.values() if p.categoria == criterio]
+
+    # ---------- Persistencia (datos.json) ----------
+
+    def guardar(self, ruta="datos.json"):
+        datos = {
+            "productos": [self._producto_a_dict(p) for p in self.productos.values()],
+            "ventas": [dict(v.__dict__) for v in self.ventas],
+        }
+        try:
+            with open(ruta, "w", encoding="utf-8") as archivo:
+                json.dump(datos, archivo, ensure_ascii=False, indent=2)
+        except OSError as error:
+            print(f"\nError al guardar datos: {error}")
+            return False
+        return True
+
+    def cargar(self, ruta="datos.json"):
+        """Carga productos y ventas desde el JSON. Devuelve False si no se pudo."""
+        clases = {
+            "Accesorio": Accesorio,
+            "Equipo": Equipo,
+            "Equipo reacondicionado": EquipoReacondicionado,
+        }
+        try:
+            with open(ruta, encoding="utf-8") as archivo:
+                datos = json.load(archivo)
+            productos = {}
+            for d in datos.get("productos", []):
+                d = dict(d)
+                clase = clases.get(d.pop("tipo"), Producto)
+                d["categoria"] = obtener_categoria(d.pop("categoria_id", None))
+                producto = clase(**d)
+                productos[producto.codigo] = producto
+
+            ventas = []
+            for d in datos.get("ventas", []):
+                venta = Venta.__new__(Venta)  # evita recalcular fecha y total
+                venta.__dict__.update(d)
+                ventas.append(venta)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(f"\nNo se pudo leer '{ruta}': {error}")
+            return False
+
+        self.productos = productos
+        self.ventas = ventas
+        return True
+
+    @staticmethod
+    def _producto_a_dict(p):
+        d = {
+            "tipo": p.tipo(),
+            "codigo": p.codigo,
+            "nombre": p.nombre,
+            "precio": p.precio,
+            "stock": p.stock,
+            "categoria_id": p.categoria[0],
+        }
+        for campo in ("compatible_con", "meses_garantia", "meses_uso"):
+            if hasattr(p, campo):
+                d[campo] = getattr(p, campo)
+        return d
