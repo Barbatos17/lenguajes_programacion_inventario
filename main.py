@@ -36,6 +36,8 @@ def mostrar_menu():
     print("6. Ordenar productos")
     print("7. Detectar stock bajo")
     print("8. Reportes de ventas")
+    print("9. Exportar productos a CSV")
+    print("10. Exportar ventas a CSV")
     print("0. Salir")
     print("----------------------------------------------")
 
@@ -58,8 +60,14 @@ def main():
             servicios.listar_productos(inventario)
         elif opcion == "3":
             servicios.buscar_producto(inventario)
-        elif opcion in ("4", "5", "6", "7", "8"):
+        elif opcion == "4":
+            servicios.registrar_venta(inventario)
+        elif opcion in ("5", "6", "7", "8"):
             proximamente()
+        elif opcion == "9":
+            servicios.exportar_productos_csv(inventario)
+        elif opcion == "10":
+            servicios.exportar_ventas_csv(inventario)
         elif opcion == "0":
             print("\nHasta luego.")
             break

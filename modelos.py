@@ -1,3 +1,6 @@
+from datetime import datetime
+
+
 class Producto:
     """Clase base para todos los productos de la tienda."""
 
@@ -57,11 +60,25 @@ class EquipoReacondicionado(Reacondicionado, Equipo):
         return "Equipo reacondicionado"
 
 
+class Venta:
+    """Conserva los datos del producto al momento de realizar la venta."""
+
+    def __init__(self, producto, cantidad):
+        self.fecha = datetime.now().isoformat(timespec="seconds")
+        self.codigo_producto = producto.codigo
+        self.nombre_producto = producto.nombre
+        self.tipo_producto = producto.tipo()
+        self.precio_unitario = producto.precio
+        self.cantidad = cantidad
+        self.total = producto.precio * cantidad
+
+
 class Inventario:
-    """Maneja la lista de productos."""
+    """Maneja la lista de productos y las ventas registradas."""
 
     def __init__(self):
         self.productos = []
+        self.ventas = []
 
     def agregar(self, producto):
         self.productos.append(producto)
@@ -71,3 +88,17 @@ class Inventario:
 
     def listar(self):
         return self.productos
+
+    def registrar_venta(self, codigo, cantidad):
+        producto = next((p for p in self.productos if p.codigo == codigo), None)
+        if producto is None:
+            raise ValueError("No existe un producto con ese código.")
+        if cantidad <= 0:
+            raise ValueError("La cantidad debe ser mayor que cero.")
+        if cantidad > producto.stock:
+            raise ValueError("No hay stock suficiente para esa cantidad.")
+
+        venta = Venta(producto, cantidad)
+        producto.stock -= cantidad
+        self.ventas.append(venta)
+        return venta
