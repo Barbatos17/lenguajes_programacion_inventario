@@ -44,6 +44,22 @@ class Venta:
 ventas_registradas = []
 
 
+def cargar_ventas_desde_inventario(inventario):
+    """Reconstruye ventas_registradas con las ventas guardadas en el inventario."""
+    ventas_registradas.clear()
+    for guardada in inventario.ventas:
+        fecha = datetime.fromisoformat(guardada.fecha).strftime("%d/%m/%Y %H:%M")
+        linea = {
+            "codigo": guardada.codigo_producto,
+            "nombre": guardada.nombre_producto,
+            "cantidad": guardada.cantidad,
+            "precio": guardada.precio_unitario,
+        }
+        ventas_registradas.append(
+            Venta(generar_codigo(), fecha, [linea], guardada.total)
+        )
+
+
 # Funciones de apoyo
 
 
