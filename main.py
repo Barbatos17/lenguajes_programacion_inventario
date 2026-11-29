@@ -1,3 +1,5 @@
+import os
+
 import servicios
 import ui
 import ventas
@@ -10,6 +12,7 @@ from modelos import (
 )
 
 LIMITE_STOCK_BAJO = 5
+RUTA_DATOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos.json")
 
 
 def cargar_datos_ejemplo(inventario):
@@ -78,7 +81,10 @@ def proximamente():
 
 def main():
     inventario = Inventario()
-    cargar_datos_ejemplo(inventario)
+    if os.path.exists(RUTA_DATOS) and inventario.cargar(RUTA_DATOS):
+        ventas.cargar_ventas_desde_inventario(inventario)
+    else:
+        cargar_datos_ejemplo(inventario)
     ui.cargando("Cargando inventario", 0.8)
 
     while True:
@@ -106,6 +112,7 @@ def main():
         elif opcion == "10":
             servicios.exportar_ventas_csv(inventario)
         elif opcion == "0":
+            inventario.guardar(RUTA_DATOS)
             print()
             ui.mensaje_ok("Hasta luego.")
             break
@@ -113,6 +120,7 @@ def main():
             print()
             ui.mensaje_error("Opción inválida, intenta de nuevo.")
 
+        inventario.guardar(RUTA_DATOS)
         ui.pausa()
 
 
