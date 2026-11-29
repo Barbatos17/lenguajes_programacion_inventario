@@ -34,22 +34,41 @@ def cargar_datos_ejemplo(inventario):
         meses_garantia=6, meses_uso=18))
 
 
-def mostrar_menu():
-    print("\n==============================================")
-    print("   TIENDA DE TECNOLOGÍA - INVENTARIO Y VENTAS")
-    print("==============================================")
-    print("1. Registrar producto")
-    print("2. Listar productos")
-    print("3. Buscar producto")
-    print("4. Registrar venta")
-    print("5. Reponer stock")
-    print("6. Ordenar productos")
-    print("7. Detectar stock bajo")
-    print("8. Reportes de ventas")
-    print("9. Exportar productos a CSV")
-    print("10. Exportar ventas a CSV")
-    print("0. Salir")
-    print("----------------------------------------------")
+def mostrar_pantalla_principal(inventario):
+    productos = inventario.listar()
+    unidades = sum(p.stock for p in productos)
+    ingresos = sum(v.total for v in ventas.ventas_registradas)
+    bajos = [p for p in productos if p.stock < LIMITE_STOCK_BAJO]
+
+    ui.limpiar()
+    ui.banner()
+    print()
+    ui.tarjetas([
+        ("PRODUCTOS", len(productos), ui.PRIMARIO),
+        ("UNIDADES EN STOCK", unidades, ui.ACENTO),
+        ("VENTAS", len(ventas.ventas_registradas), ui.PRIMARIO),
+        ("INGRESOS", f"S/ {ingresos:.2f}", ui.OK),
+    ])
+    if bajos:
+        print()
+        ui.mensaje_aviso(
+            f"{len(bajos)} producto(s) con stock bajo. Revisa la opción 7."
+        )
+    print()
+    ui.menu([
+        ("1", "Registrar producto", "Agregar al inventario"),
+        ("2", "Listar productos", "Ver por categoría"),
+        ("3", "Buscar producto", "Por código o nombre"),
+        ("4", "Registrar venta", "Caja y comprobante"),
+        ("5", "Reponer stock", "Sumar unidades"),
+        ("6", "Ordenar productos", "Por nombre, precio o stock"),
+        ("7", "Detectar stock bajo", "Alerta de reposición"),
+        ("8", "Reportes de ventas", "Resumen, rankings, historial"),
+        ("9", "Exportar productos a CSV", "Archivo productos.csv"),
+        ("10", "Exportar ventas a CSV", "Archivo ventas.csv"),
+        None,
+        ("0", "Salir del sistema", "Cerrar el programa"),
+    ])
 
 
 def proximamente():
@@ -73,9 +92,15 @@ def main():
         elif opcion == "3":
             servicios.buscar_producto(inventario)
         elif opcion == "4":
-            servicios.registrar_venta(inventario)
-        elif opcion in ("5", "6", "7", "8"):
-            proximamente()
+            ventas.registrar_venta(inventario)
+        elif opcion == "5":
+            servicios.reponer_stock(inventario)
+        elif opcion == "6":
+            servicios.ordenar_productos(inventario)
+        elif opcion == "7":
+            servicios.detectar_stock_bajo(inventario)
+        elif opcion == "8":
+            ventas.reportes_ventas()
         elif opcion == "9":
             servicios.exportar_productos_csv(inventario)
         elif opcion == "10":
