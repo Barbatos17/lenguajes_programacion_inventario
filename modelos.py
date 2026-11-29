@@ -4,14 +4,18 @@ from datetime import datetime
 class Producto:
     """Clase base para todos los productos de la tienda."""
 
-    def __init__(self, codigo, nombre, precio, stock):
+    def __init__(self, codigo, nombre, precio, stock, categoria=CATEGORIA_POR_DEFECTO):
         self.codigo = codigo
         self.nombre = nombre
         self.precio = precio
         self.stock = stock
+        self.categoria = categoria  # tupla (id, nombre)
 
     def descripcion(self):
-        return f"[{self.codigo}] {self.nombre} - S/ {self.precio:.2f} | Stock: {self.stock}"
+        return (
+            f"[{self.codigo}] {self.nombre} - S/ {self.precio:.2f} | "
+            f"Stock: {self.stock} | Categoría: {self.categoria[1]}"
+        )
 
     def tipo(self):
         return "General"
@@ -31,7 +35,7 @@ class Accesorio(Producto):
         super().__init__(**kwargs)
         self.compatible_con = compatible_con
 
-    def descripcion(self):  # polimorfismo
+    def descripcion(self):  # polimorfismo (sobrescritura)
         return super().descripcion() + f" | Compatible con: {self.compatible_con}"
 
     def tipo(self):
@@ -44,7 +48,7 @@ class Equipo(Producto):
         super().__init__(**kwargs)
         self.meses_garantia = meses_garantia
 
-    def descripcion(self):  # polimorfismo
+    def descripcion(self):  # polimorfismo (sobrescritura)
         return super().descripcion() + f" | Garantía: {self.meses_garantia} meses"
 
     def tipo(self):
@@ -53,7 +57,7 @@ class Equipo(Producto):
 
 # Herencia múltiple donde hereda de Reacondicionado y de Equipo
 class EquipoReacondicionado(Reacondicionado, Equipo):
-    def descripcion(self):  # polimorfismo
+    def descripcion(self):  # polimorfismo (sobrescritura)
         return super().descripcion() + f" | Uso previo: {self.meses_uso} meses"
 
     def tipo(self):
@@ -81,10 +85,14 @@ class Inventario:
         self.ventas = []
 
     def agregar(self, producto):
-        self.productos.append(producto)
+        self.productos[producto.codigo] = producto
 
     def existe_codigo(self, codigo):
-        return any(p.codigo == codigo for p in self.productos)
+        return codigo in self.productos
+
+    def obtener(self, codigo):
+        """Devuelve el producto con ese código, o None si no existe."""
+        return self.productos.get(codigo)
 
     def listar(self):
         return self.productos
