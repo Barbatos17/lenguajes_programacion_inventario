@@ -1,0 +1,556 @@
+{
+  "productos": [
+    {
+      "tipo": "Accesorio",
+      "codigo": "A01",
+      "nombre": "Mouse Logitech M170",
+      "precio": 39.9,
+      "stock": 25,
+      "categoria_id": "PER",
+      "compatible_con": "PC y laptop"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A02",
+      "nombre": "Cargador USB-C 65W",
+      "precio": 79.0,
+      "stock": 15,
+      "categoria_id": "ENE",
+      "compatible_con": "Laptop y celular"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A03",
+      "nombre": "Funda para laptop 15 pulgadas",
+      "precio": 45.0,
+      "stock": 10,
+      "categoria_id": "PRO",
+      "compatible_con": "Laptop 15 pulgadas"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A04",
+      "nombre": "Teclado Logitech K120",
+      "precio": 54.9,
+      "stock": 18,
+      "categoria_id": "PER",
+      "compatible_con": "PC y laptop"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A05",
+      "nombre": "Audífonos JBL Tune 510BT",
+      "precio": 189.0,
+      "stock": 12,
+      "categoria_id": "PER",
+      "compatible_con": "Android, iOS y PC"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A06",
+      "nombre": "Webcam Logitech C270 HD",
+      "precio": 119.0,
+      "stock": 8,
+      "categoria_id": "PER",
+      "compatible_con": "PC y laptop"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A07",
+      "nombre": "Power bank Xiaomi 20000 mAh",
+      "precio": 129.0,
+      "stock": 14,
+      "categoria_id": "ENE",
+      "compatible_con": "Universal"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A08",
+      "nombre": "Cable USB-C a USB-C 1 m",
+      "precio": 24.9,
+      "stock": 40,
+      "categoria_id": "ENE",
+      "compatible_con": "Laptop, celular y tablet"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A09",
+      "nombre": "Funda para celular antigolpes",
+      "precio": 29.9,
+      "stock": 30,
+      "categoria_id": "PRO",
+      "compatible_con": "Samsung Galaxy A15"
+    },
+    {
+      "tipo": "Accesorio",
+      "codigo": "A10",
+      "nombre": "Protector de pantalla vidrio templado",
+      "precio": 19.9,
+      "stock": 35,
+      "categoria_id": "PRO",
+      "compatible_con": "Celulares 6.5 pulgadas"
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E01",
+      "nombre": "Laptop Lenovo IdeaPad 3",
+      "precio": 2199.0,
+      "stock": 6,
+      "categoria_id": "LAP",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E02",
+      "nombre": "Samsung Galaxy A15",
+      "precio": 799.0,
+      "stock": 9,
+      "categoria_id": "CEL",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E03",
+      "nombre": "Laptop HP 15-fd Core i5",
+      "precio": 2599.0,
+      "stock": 5,
+      "categoria_id": "LAP",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E04",
+      "nombre": "Laptop ASUS Vivobook 14",
+      "precio": 2399.0,
+      "stock": 4,
+      "categoria_id": "LAP",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E05",
+      "nombre": "Laptop Acer Aspire 5",
+      "precio": 2299.0,
+      "stock": 7,
+      "categoria_id": "LAP",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E06",
+      "nombre": "Xiaomi Redmi Note 13",
+      "precio": 899.0,
+      "stock": 11,
+      "categoria_id": "CEL",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E07",
+      "nombre": "Motorola Moto G54",
+      "precio": 749.0,
+      "stock": 8,
+      "categoria_id": "CEL",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E08",
+      "nombre": "iPhone 13 128 GB",
+      "precio": 2899.0,
+      "stock": 3,
+      "categoria_id": "CEL",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E09",
+      "nombre": "Tablet Samsung Galaxy Tab A9",
+      "precio": 699.0,
+      "stock": 10,
+      "categoria_id": "CEL",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo",
+      "codigo": "E10",
+      "nombre": "Tablet Lenovo Tab M10",
+      "precio": 549.0,
+      "stock": 6,
+      "categoria_id": "CEL",
+      "meses_garantia": 12
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R01",
+      "nombre": "Laptop HP ProBook reacondicionada",
+      "precio": 1299.0,
+      "stock": 3,
+      "categoria_id": "LAP",
+      "meses_garantia": 6,
+      "meses_uso": 18
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R02",
+      "nombre": "Laptop Dell Latitude 5420 reacondicionada",
+      "precio": 1499.0,
+      "stock": 4,
+      "categoria_id": "LAP",
+      "meses_garantia": 6,
+      "meses_uso": 24
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R03",
+      "nombre": "Laptop Lenovo ThinkPad T480 reacondicionada",
+      "precio": 1199.0,
+      "stock": 5,
+      "categoria_id": "LAP",
+      "meses_garantia": 6,
+      "meses_uso": 30
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R04",
+      "nombre": "MacBook Air 2020 reacondicionada",
+      "precio": 2799.0,
+      "stock": 2,
+      "categoria_id": "LAP",
+      "meses_garantia": 6,
+      "meses_uso": 20
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R05",
+      "nombre": "iPhone 11 reacondicionado",
+      "precio": 1199.0,
+      "stock": 4,
+      "categoria_id": "CEL",
+      "meses_garantia": 6,
+      "meses_uso": 28
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R06",
+      "nombre": "iPhone XR reacondicionado",
+      "precio": 849.0,
+      "stock": 3,
+      "categoria_id": "CEL",
+      "meses_garantia": 6,
+      "meses_uso": 36
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R07",
+      "nombre": "Samsung Galaxy S21 reacondicionado",
+      "precio": 1099.0,
+      "stock": 2,
+      "categoria_id": "CEL",
+      "meses_garantia": 6,
+      "meses_uso": 24
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R08",
+      "nombre": "iPad 8va generación reacondicionada",
+      "precio": 999.0,
+      "stock": 3,
+      "categoria_id": "CEL",
+      "meses_garantia": 6,
+      "meses_uso": 26
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R09",
+      "nombre": "Laptop HP EliteBook 840 reacondicionada",
+      "precio": 1399.0,
+      "stock": 4,
+      "categoria_id": "LAP",
+      "meses_garantia": 6,
+      "meses_uso": 32
+    },
+    {
+      "tipo": "Equipo reacondicionado",
+      "codigo": "R10",
+      "nombre": "Tablet Samsung Galaxy Tab S6 reacondicionada",
+      "precio": 899.0,
+      "stock": 2,
+      "categoria_id": "CEL",
+      "meses_garantia": 6,
+      "meses_uso": 22
+    }
+  ],
+  "ventas": [
+    {
+      "fecha": "2026-11-01T17:06:04",
+      "codigo_producto": "A06",
+      "nombre_producto": "Webcam Logitech C270 HD",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 119.0,
+      "cantidad": 3,
+      "total": 357.0
+    },
+    {
+      "fecha": "2026-11-01T17:44:55",
+      "codigo_producto": "A06",
+      "nombre_producto": "Webcam Logitech C270 HD",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 119.0,
+      "cantidad": 2,
+      "total": 238.0
+    },
+    {
+      "fecha": "2026-11-02T14:08:54",
+      "codigo_producto": "E08",
+      "nombre_producto": "iPhone 13 128 GB",
+      "tipo_producto": "Equipo",
+      "precio_unitario": 2899.0,
+      "cantidad": 1,
+      "total": 2899.0
+    },
+    {
+      "fecha": "2026-11-02T17:07:23",
+      "codigo_producto": "A07",
+      "nombre_producto": "Power bank Xiaomi 20000 mAh",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 129.0,
+      "cantidad": 2,
+      "total": 258.0
+    },
+    {
+      "fecha": "2026-11-03T11:29:42",
+      "codigo_producto": "A09",
+      "nombre_producto": "Funda para celular antigolpes",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 29.9,
+      "cantidad": 2,
+      "total": 59.8
+    },
+    {
+      "fecha": "2026-11-05T19:39:26",
+      "codigo_producto": "R09",
+      "nombre_producto": "Laptop HP EliteBook 840 reacondicionada",
+      "tipo_producto": "Equipo reacondicionado",
+      "precio_unitario": 1399.0,
+      "cantidad": 2,
+      "total": 2798.0
+    },
+    {
+      "fecha": "2026-11-06T10:54:03",
+      "codigo_producto": "R10",
+      "nombre_producto": "Tablet Samsung Galaxy Tab S6 reacondicionada",
+      "tipo_producto": "Equipo reacondicionado",
+      "precio_unitario": 899.0,
+      "cantidad": 2,
+      "total": 1798.0
+    },
+    {
+      "fecha": "2026-11-10T16:27:47",
+      "codigo_producto": "A03",
+      "nombre_producto": "Funda para laptop 15 pulgadas",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 45.0,
+      "cantidad": 4,
+      "total": 180.0
+    },
+    {
+      "fecha": "2026-11-11T11:57:21",
+      "codigo_producto": "R05",
+      "nombre_producto": "iPhone 11 reacondicionado",
+      "tipo_producto": "Equipo reacondicionado",
+      "precio_unitario": 1199.0,
+      "cantidad": 1,
+      "total": 1199.0
+    },
+    {
+      "fecha": "2026-11-13T13:02:08",
+      "codigo_producto": "A03",
+      "nombre_producto": "Funda para laptop 15 pulgadas",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 45.0,
+      "cantidad": 2,
+      "total": 90.0
+    },
+    {
+      "fecha": "2026-11-14T13:04:56",
+      "codigo_producto": "A02",
+      "nombre_producto": "Cargador USB-C 65W",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 79.0,
+      "cantidad": 1,
+      "total": 79.0
+    },
+    {
+      "fecha": "2026-11-16T11:04:10",
+      "codigo_producto": "E06",
+      "nombre_producto": "Xiaomi Redmi Note 13",
+      "tipo_producto": "Equipo",
+      "precio_unitario": 899.0,
+      "cantidad": 1,
+      "total": 899.0
+    },
+    {
+      "fecha": "2026-11-17T16:29:32",
+      "codigo_producto": "A10",
+      "nombre_producto": "Protector de pantalla vidrio templado",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 19.9,
+      "cantidad": 1,
+      "total": 19.9
+    },
+    {
+      "fecha": "2026-11-18T19:53:22",
+      "codigo_producto": "A05",
+      "nombre_producto": "Audífonos JBL Tune 510BT",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 189.0,
+      "cantidad": 3,
+      "total": 567.0
+    },
+    {
+      "fecha": "2026-11-19T12:56:52",
+      "codigo_producto": "A01",
+      "nombre_producto": "Mouse Logitech M170",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 39.9,
+      "cantidad": 1,
+      "total": 39.9
+    },
+    {
+      "fecha": "2026-11-19T12:57:57",
+      "codigo_producto": "E09",
+      "nombre_producto": "Tablet Samsung Galaxy Tab A9",
+      "tipo_producto": "Equipo",
+      "precio_unitario": 699.0,
+      "cantidad": 1,
+      "total": 699.0
+    },
+    {
+      "fecha": "2026-11-19T18:03:37",
+      "codigo_producto": "A02",
+      "nombre_producto": "Cargador USB-C 65W",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 79.0,
+      "cantidad": 4,
+      "total": 316.0
+    },
+    {
+      "fecha": "2026-11-20T10:08:23",
+      "codigo_producto": "A02",
+      "nombre_producto": "Cargador USB-C 65W",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 79.0,
+      "cantidad": 4,
+      "total": 316.0
+    },
+    {
+      "fecha": "2026-11-20T13:57:58",
+      "codigo_producto": "A09",
+      "nombre_producto": "Funda para celular antigolpes",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 29.9,
+      "cantidad": 2,
+      "total": 59.8
+    },
+    {
+      "fecha": "2026-11-20T17:32:14",
+      "codigo_producto": "A06",
+      "nombre_producto": "Webcam Logitech C270 HD",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 119.0,
+      "cantidad": 3,
+      "total": 357.0
+    },
+    {
+      "fecha": "2026-11-23T16:41:54",
+      "codigo_producto": "R04",
+      "nombre_producto": "MacBook Air 2020 reacondicionada",
+      "tipo_producto": "Equipo reacondicionado",
+      "precio_unitario": 2799.0,
+      "cantidad": 1,
+      "total": 2799.0
+    },
+    {
+      "fecha": "2026-11-23T19:07:19",
+      "codigo_producto": "E02",
+      "nombre_producto": "Samsung Galaxy A15",
+      "tipo_producto": "Equipo",
+      "precio_unitario": 799.0,
+      "cantidad": 2,
+      "total": 1598.0
+    },
+    {
+      "fecha": "2026-11-24T15:07:31",
+      "codigo_producto": "R02",
+      "nombre_producto": "Laptop Dell Latitude 5420 reacondicionada",
+      "tipo_producto": "Equipo reacondicionado",
+      "precio_unitario": 1499.0,
+      "cantidad": 2,
+      "total": 2998.0
+    },
+    {
+      "fecha": "2026-11-24T15:43:47",
+      "codigo_producto": "A01",
+      "nombre_producto": "Mouse Logitech M170",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 39.9,
+      "cantidad": 4,
+      "total": 159.6
+    },
+    {
+      "fecha": "2026-11-25T12:25:08",
+      "codigo_producto": "A05",
+      "nombre_producto": "Audífonos JBL Tune 510BT",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 189.0,
+      "cantidad": 1,
+      "total": 189.0
+    },
+    {
+      "fecha": "2026-11-27T11:51:48",
+      "codigo_producto": "A10",
+      "nombre_producto": "Protector de pantalla vidrio templado",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 19.9,
+      "cantidad": 2,
+      "total": 39.8
+    },
+    {
+      "fecha": "2026-11-27T18:43:06",
+      "codigo_producto": "A03",
+      "nombre_producto": "Funda para laptop 15 pulgadas",
+      "tipo_producto": "Accesorio",
+      "precio_unitario": 45.0,
+      "cantidad": 4,
+      "total": 180.0
+    },
+    {
+      "fecha": "2026-11-28T10:30:39",
+      "codigo_producto": "R02",
+      "nombre_producto": "Laptop Dell Latitude 5420 reacondicionada",
+      "tipo_producto": "Equipo reacondicionado",
+      "precio_unitario": 1499.0,
+      "cantidad": 2,
+      "total": 2998.0
+    },
+    {
+      "fecha": "2026-11-28T17:00:08",
+      "codigo_producto": "E06",
+      "nombre_producto": "Xiaomi Redmi Note 13",
+      "tipo_producto": "Equipo",
+      "precio_unitario": 899.0,
+      "cantidad": 1,
+      "total": 899.0
+    },
+    {
+      "fecha": "2026-11-29T16:43:59",
+      "codigo_producto": "R01",
+      "nombre_producto": "Laptop HP ProBook reacondicionada",
+      "tipo_producto": "Equipo reacondicionado",
+      "precio_unitario": 1299.0,
+      "cantidad": 1,
+      "total": 1299.0
+    }
+  ]
+}
