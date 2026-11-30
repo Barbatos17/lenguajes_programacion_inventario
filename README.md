@@ -68,7 +68,7 @@ python -m unittest test_exportaciones
 - **Procedimental:** funciones de entrada, validación y menús.
 
 ## Datos
-- `datos.json` incluye 30 productos y 30 ventas de prueba. Se carga al iniciar y se actualiza mientras se usa el sistema.
+- `datos.json` incluye 30 productos y 50 ventas de prueba. Se carga al iniciar y se actualiza mientras se usa el sistema.
 - Si el archivo no existe, se cargan 6 productos de ejemplo.
 - Las opciones 9 y 10 generan `productos.csv` y `ventas.csv`.
 
