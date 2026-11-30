@@ -326,11 +326,17 @@ def exportar_productos_csv(inventario, ruta="productos.csv"):
         "codigo", "nombre", "tipo", "precio", "stock",
         "compatible_con", "meses_garantia", "meses_uso",
     ]
+    productos = inventario.listar()
+
+    # Vista en consola
+    ui.seccion("Reporte de productos")
+    mostrar_tabla_productos(productos)
+
     try:
         with open(ruta, "w", newline="", encoding="utf-8-sig") as archivo:
             escritor = csv.DictWriter(archivo, fieldnames=campos)
             escritor.writeheader()
-            for producto in inventario.listar():
+            for producto in productos:
                 escritor.writerow({
                     "codigo": producto.codigo,
                     "nombre": producto.nombre,
@@ -342,10 +348,12 @@ def exportar_productos_csv(inventario, ruta="productos.csv"):
                     "meses_uso": getattr(producto, "meses_uso", ""),
                 })
     except OSError as error:
-        print(f"\nError al exportar productos: {error}")
+        print()
+        ui.mensaje_error(f"Error al exportar productos: {error}")
         return False
 
-    print(f"\nProductos exportados a '{ruta}' ({len(inventario.listar())} registro(s)).")
+    print()
+    ui.mensaje_ok(f"Productos exportados a '{ruta}' ({len(productos)} registro(s)).")
     return True
 
 
@@ -354,11 +362,40 @@ def exportar_ventas_csv(inventario, ruta="ventas.csv"):
         "fecha", "codigo_producto", "nombre_producto", "tipo_producto",
         "precio_unitario", "cantidad", "total",
     ]
+    ventas = inventario.ventas
+
+    # Vista en consola, con fila de TOTAL
+    ui.seccion("Reporte de ventas")
+    filas = [
+        [
+            v.fecha.replace("T", " "),
+            f"{ui.ACENTO}{v.codigo_producto}{ui.RESET}",
+            v.nombre_producto,
+            ui.etiqueta_tipo(v.tipo_producto),
+            f"S/ {v.precio_unitario:.2f}",
+            v.cantidad,
+            f"S/ {v.total:.2f}",
+        ]
+        for v in ventas
+    ]
+    if ventas:
+        filas.append([
+            "", "", "", "", "",
+            f"{ui.BOLD}TOTAL{ui.RESET}",
+            f"{ui.BOLD}{ui.OK}S/ {sum(v.total for v in ventas):.2f}{ui.RESET}",
+        ])
+    ui.tabla(
+        ["FECHA", "CÓDIGO", "PRODUCTO", "TIPO", "P. UNIT.", "CANT.", "TOTAL"],
+        filas,
+        ["<", "<", "<", "<", ">", ">", ">"],
+        pie=1 if ventas else 0,
+    )
+
     try:
         with open(ruta, "w", newline="", encoding="utf-8-sig") as archivo:
             escritor = csv.DictWriter(archivo, fieldnames=campos)
             escritor.writeheader()
-            for venta in inventario.ventas:
+            for venta in ventas:
                 escritor.writerow({
                     "fecha": venta.fecha,
                     "codigo_producto": venta.codigo_producto,
@@ -369,8 +406,10 @@ def exportar_ventas_csv(inventario, ruta="ventas.csv"):
                     "total": venta.total,
                 })
     except OSError as error:
-        print(f"\nError al exportar ventas: {error}")
+        print()
+        ui.mensaje_error(f"Error al exportar ventas: {error}")
         return False
 
-    print(f"\nVentas exportadas a '{ruta}' ({len(inventario.ventas)} registro(s)).")
+    print()
+    ui.mensaje_ok(f"Ventas exportadas a '{ruta}' ({len(ventas)} registro(s)).")
     return True

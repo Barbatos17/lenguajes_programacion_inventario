@@ -15,7 +15,7 @@ os.system("")  # habilita colores ANSI en la terminal de Windows
 NOMBRE_TIENDA = "TECH STORE"
 SUBTITULO = "Inventario y control de ventas"
 ANCHO = 90
-
+LIMPIAR_PANTALLA = False
 
 def _rgb(r, g, b):
     return f"\033[38;2;{r};{g};{b}m"
@@ -72,7 +72,8 @@ def degradado(texto, c1=(0, 174, 255), c2=(0, 229, 200)):
 
 
 def limpiar():
-    os.system("cls" if os.name == "nt" else "clear")
+    if LIMPIAR_PANTALLA:
+        os.system("cls" if os.name == "nt" else "clear")
 
 
 # ---------- Bloques visuales ----------
